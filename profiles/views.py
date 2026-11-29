@@ -17,7 +17,7 @@ class ProfileEditView(LoginRequiredMixin, UpdateView):
     """ A view that allow the user to change the name shown """
 
     model = UserProfile
-    form = UserProfileForm
+    form_class = UserProfileForm
     template_name = 'profiles/profile_edit.html'
     success_url = reverse_lazy('profile')
 

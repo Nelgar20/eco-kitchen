@@ -9,7 +9,10 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--heading-font);
 }
 
@@ -35,5 +38,11 @@ footer p {
 
 .profile-card {
     max-width: 500px;
+    margin: 0 auto;
+}
+
+.edit-card {
+    padding-top: 25vh;
+    max-width: 450px;
     margin: 0 auto;
 }

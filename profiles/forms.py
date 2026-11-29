@@ -8,8 +8,8 @@ class UserProfileForm(forms.ModelForm):
         model = UserProfile
         fields = ['display_name']
 
-    def __int__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.field['display_name'].widget.attrs.update(
+        self.fields['display_name'].widget.attrs.update(
             {'class': 'form-control'}
         )

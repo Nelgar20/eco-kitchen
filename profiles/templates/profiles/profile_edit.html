@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container edit-card">
+    <div class="row justify-content-center">
+        <div>
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="h4 text-center">Edit Name</h1>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.display_name.id_for_label }}" class="form-label visually-hidden">
+                                Name shown
+                            </label>
+                            {{ form.display_name }}
+
+                            {% if form.display_name.errors %}
+                                <div class="text-danger small">
+                                    {{ form.display_name.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-dark">
+                                Save changes
+                            </button>
+                            <a href="{% url 'profile' %}" class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
