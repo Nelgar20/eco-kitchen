@@ -95,6 +95,7 @@ ACCOUNT_SIGNUP_FIELDS = ['username*', 'email*', 'email2', 'password1*', 'passwor
 ACCOUNT_EMAIL_REQUIRED = True
 # Change verification to mandatory before final deployment
 ACCOUNT_EMAIL_VERIFICATION = 'optional'
+ACCOUNT_CHANGE_EMAIL = True
 ACCOUNT_USERNAME_MIN_LENGTH = 4
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
