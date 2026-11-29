@@ -13,6 +13,10 @@ class UserProfile(models.Model):
     display_name = models.CharField(max_length=50, blank=True)
     created_on = models.DateTimeField(auto_now_add=True)
 
+    @property
+    def name_shown(self):
+        return self.display_name.strip() or self.user.username
+
     def __str__(self):
         return self.user.username
 
