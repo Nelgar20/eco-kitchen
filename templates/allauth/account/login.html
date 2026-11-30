@@ -3,15 +3,17 @@
 {% load crispy_forms_tags %}
 
 {% block title %}
-{% trans 'Sign In' %} | EcoKitchen
+{% trans 'Login' %} | EcoKitchen
 {% endblock %}
 
 {% block content %}
-<div class="container py-5">
+<div class="container auth-page">
     <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-6">
+        <div class="col-12">
 
-            <h1 class='text-center mb-4 display-5'>{% trans 'Sign In' %}</h1>
+            <h1 class='text-center mb-5 display-6'>
+                {% trans 'Login' %}
+            </h1>
 
             <p class="text-center">Welcome back to EcoKitchen. Sign in to save your
                 favourite recipes and make the most of your ingredients.</p>
@@ -27,9 +29,11 @@
                 {{ form|crispy }}
                 {{ redirect_field }}
 
-                <button class="btn btn-dark" type="submit">
-                    {% trans 'Sign In' %}
-                </button>
+                <div class="d-flex justify-content-center">
+                    <button class="btn btn-dark mt-2" type="submit">
+                        {% trans 'Login' %}
+                    </button>
+                </div>
             </form>
         </div>
     </div>

@@ -40,8 +40,13 @@ footer p {
     font-size: 20px;
 }
 
+/* Allauth templates */
 .auth-page {
     padding-top: 20vh;
+    max-width: 500px;
+}
+
+.width-mx {
     max-width: 500px;
 }
 
