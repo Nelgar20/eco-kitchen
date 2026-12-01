@@ -1,3 +1,58 @@
-<div>
-    <h1>Saved Recipes</h1>
+{% extends 'base.html' %}
+
+
+{% block content %}
+<div class="container py-5">
+    <header class="text-center mb-5">
+        <h1>Saved Recipes</h1>
+    </header>
+
+    <!-- Display search results -->
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        {{ error }}
+    </div>
+
+    {% elif saved_recipes %}
+    <section class="mb-5" aria-labelledby="saved-recipes">
+        <div class="row g-4" id="saved-recipes">
+            {% for saved_recipe in saved_recipes %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100 shadow-sm">
+                    <img class="card-img-top" src="{{ saved_recipe.img_url }}" alt="{{ saved_recipe.title }}">
+                    <div class="card-body">
+                        <h2 class="card-title h5">
+                            {{ saved_recipe.title }}
+                        </h2>
+
+                        {% if saved_recipe.category %}
+                        <p class="card-text mb-1 text-body-secondary">
+                            Category: {{ saved_recipe.category }}
+                        </p>
+                        {% endif %}
+
+                        {% if saved_recipe.area %}
+                        <p class="card-text mb-1 text-body-secondary">
+                            Cuisine: {{ saved_recipe.area }}
+                        </p>
+                        {% endif %}
+
+                        <button>Remove</button>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% else %}
+    <div class="col-12">
+        <p class="alert alert-info">
+            No recipes saved yet.
+        </p>
+        <a href="{% url 'recipes' %}" class="btn btn-dark mt-3">
+            Browse recipes
+        </a>
+    </div>
+    {% endif %}
 </div>
+{% endblock %}
