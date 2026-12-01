@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import Http404, JsonResponse
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
@@ -10,22 +10,22 @@ from .models import SavedRecipes
 
 def recipes_list(request):
     """ Display a list of recipes or a random recipe """
-    
+
     query = request.GET.get('q', '').strip()
     recipes = []
     error = None
-    
+
     if query:
         try:
             recipes = mealdb.filter_by_ingredient(query)
         except MealDBError:
             error = 'Sorry, something went wrong.'
-    
+
     try:
         random_recipe = mealdb.get_random_recipe()
     except MealDBError:
         random_recipe = None
-    
+
     return render(
         request,
         'recipes/recipes_list.html',
@@ -68,7 +68,7 @@ def recipe_detail(request, meal_id):
 
 def save_recipe(request, meal_id):
     """ User can save a recipe from the Mealdb api and view it offline """
-    
+
     try:
         recipe = mealdb.get_recipe(meal_id)
     except MealDBError:
@@ -81,7 +81,7 @@ def save_recipe(request, meal_id):
             },
             status=503,
         )
-    
+
     if recipe is None:
         return JsonResponse(
             {
@@ -90,9 +90,9 @@ def save_recipe(request, meal_id):
             },
             status=404,
         )
-    
+
     ingredients = mealdb.get_ingredients(recipe)
-    
+
     saved_recipe, created = SavedRecipes.objects.get_or_create(
         user=request.user,
         mealdb_id=meal_id,
@@ -105,7 +105,7 @@ def save_recipe(request, meal_id):
             'ingredients': ingredients,
         },
     )
-    
+
     if not created:
         saved_recipe.title = recipe.get('strMeal', saved_recipe.title)
         saved_recipe.img_url = recipe.get('strMealThumb', saved_recipe.img_url)
@@ -114,7 +114,7 @@ def save_recipe(request, meal_id):
         saved_recipe.instructions = recipe.get('strInstructions', '') or ''
         saved_recipe.ingredients = ingredients
         saved_recipe.save()
-        
+
     return JsonResponse(
         {
             'success': True,
@@ -126,10 +126,30 @@ def save_recipe(request, meal_id):
 
 class SavedRecipesView(LoginRequiredMixin, ListView):
     """ Display the recipes saved by the authenticated user """
-    
+
     model = SavedRecipes
     template_name = 'recipes/saved_recipes.html'
     context_object_name = 'saved_recipes'
-    
+
     def get_queryset(self):
         return SavedRecipes.objects.filter(user=self.request.user)
+
+
+def remove_recipe(request, meal_id):
+    """ Remove the user's saved recipe """
+
+    saved_recipes = get_object_or_404(
+        SavedRecipes,
+        user=request.user,
+        meal_db=meal_id,
+    )
+
+    saved_recipes.delete()
+
+    return JsonResponse(
+        {
+            'success': True,
+            'saved': False,
+            'message': 'The recipe has been removed'
+        }
+    )
