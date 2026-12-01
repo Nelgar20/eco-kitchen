@@ -2,12 +2,15 @@
 
 {% block content %}
 <div class="container py-5">
-    <a href="{% url 'recipes' %}" class="btn btn-outline-dark mb-4">
-        Back to recipes
-    </a>
-    <button class="btn btn-dark save-btn" data-meal-id="{{ recipe.idMeal }}">
-        Save recipe
-    </button>
+    <div class="d-flex justify-content-between gap-2 mb-4">
+        <a href="{% url 'recipes' %}" class="btn btn-outline-dark">
+            Back to recipes
+        </a>
+        <button class="btn btn-dark save-btn" data-meal-id="{{ recipe.idMeal }}">
+            Save recipe
+        </button>
+    </div>
+
 
     {% if error %}
     <div class="alert alert-danger" role="alert">
