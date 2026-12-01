@@ -1,8 +1,10 @@
 from django.urls import path
 from . import views
+from .views import SavedRecipesView
 
 urlpatterns = [
     path('', views.recipes_list, name='recipes'),
     path('<int:meal_id>/', views.recipe_detail, name='recipe_detail'),
+    path('saved/', SavedRecipesView.as_view(), name='saved_recipes'),
 
 ]
