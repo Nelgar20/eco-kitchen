@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -6,6 +5,9 @@
     <a href="{% url 'recipes' %}" class="btn btn-outline-dark mb-4">
         Back to recipes
     </a>
+    <button class="btn btn-dark save-btn" data-meal-id="{{ recipe.idMeal }}">
+        Save recipe
+    </button>
 
     {% if error %}
     <div class="alert alert-danger" role="alert">
