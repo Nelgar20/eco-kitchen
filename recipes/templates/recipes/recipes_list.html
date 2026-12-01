@@ -58,6 +58,9 @@
                         <a href="{% url 'recipe_detail' meal_id=recipe.idMeal %}" class="btn btn-dark mt-3">
                             View recipe
                         </a>
+                        <button class="btn btn-dark save-btn" data-meal-id="{{ recipe.idMeal }}">
+                            Save recipe
+                        </button>
                     </div>
                 </article>
             </div>
