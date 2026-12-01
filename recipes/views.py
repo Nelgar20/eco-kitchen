@@ -141,7 +141,7 @@ def remove_recipe(request, meal_id):
     saved_recipes = get_object_or_404(
         SavedRecipes,
         user=request.user,
-        meal_db=meal_id,
+        mealdb_id=meal_id,
     )
 
     saved_recipes.delete()
