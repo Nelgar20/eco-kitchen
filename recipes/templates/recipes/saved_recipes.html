@@ -7,7 +7,7 @@
         <h1>Saved Recipes</h1>
     </header>
 
-    <!-- Display search results -->
+    <!-- Display saved recipes -->
     {% if error %}
     <div class="alert alert-danger" role="alert">
         {{ error }}
@@ -37,6 +37,9 @@
                         </p>
                         {% endif %}
 
+                        <a href="{% url 'recipe_detail' meal_id=saved_recipe.mealdb_id %}" class="btn btn-dark mt-3">
+                            View recipe
+                        </a>
                         <button class="btn btn-dark remove-btn" data-meal-id="{{ saved_recipe.mealdb_id }}">
                             Remove recipe
                         </button>
