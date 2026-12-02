@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 
 from .forms import PantryIngredientForm
-from .models import PantryItems
+from .models import PantryIngredients
 
 
 def pantry_list(request):
@@ -14,7 +14,7 @@ def pantry_list(request):
             name = form.cleaned_data['name'].strip().lower()
             quantity = form.cleaned_data['quantity'].strip()
             
-            ingredient, created = PantryItems.objects.get_or_create(
+            ingredient, created = PantryIngredients.objects.get_or_create(
                 user=request.user,
                 name=name,
                 defaults={'quantity': quantity},

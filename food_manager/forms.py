@@ -1,9 +1,9 @@
 from django import forms
 
-from .models import PantryItems
+from .models import PantryIngredients
 
 
 class PantryIngredientForm(forms.ModelForm):
     class Meta:
-        model = PantryItems
+        model = PantryIngredients
         fields = ['name', 'quantity']

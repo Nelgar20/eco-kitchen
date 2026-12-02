@@ -2,10 +2,10 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
-class PantryItems(models.Model):
+class PantryIngredients(models.Model):
 
     user = models.ForeignKey(
-        User, on_delete=models.CASCADE, related_name='pantry_items'
+        User, on_delete=models.CASCADE, related_name='pantry_ingredients'
     )
     name = models.CharField(max_length=100)
     quantity = models.CharField(max_length=50, blank=True)
