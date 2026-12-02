@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'home',
     'recipes',
     'profiles',
+    'food_manager',
 ]
 
 
