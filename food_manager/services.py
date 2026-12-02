@@ -1,4 +1,4 @@
-
+# Create a function to compare recipes ingredients with pantry items
 
 def standard_ingredient(ingredient):
     return ingredient.lower().strip()
