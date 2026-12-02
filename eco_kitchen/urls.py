@@ -23,4 +23,5 @@ urlpatterns = [
     path('', include('home.urls')),
     path('recipes/', include('recipes.urls')),
     path('profile/', include('profiles.urls')),
+    path('food-manager/', include('food_manager.urls')),
 ]
