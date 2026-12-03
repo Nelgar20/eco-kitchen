@@ -2,7 +2,13 @@
 {% load crispy_forms_tags %}
 
 {% block content %}
-<div>
+<div class="container">
+    <div>
+        <h1>Food Manager Dashboard</h1>
+        <p class="lead">
+            Description of dashboard features?
+        </p>
+    </div>
     <div class="row">
         <!-- Pantry card -->
         <div class="col-4">
@@ -10,9 +16,9 @@
                 <h2 class="text-center">Pantry</h2>
                 <hr>
                 <div>
-                    <form method="post">
+                    <form method="post" action="{% url 'pantry_add' %}">
                         {% csrf_token %}
-                        {{ form.as_p }}
+                        {{ pantry_form|crispy }}
                         <button type="submit" class="btn btn-success">
                             Add ingredient
                         </button>
@@ -41,15 +47,15 @@
                 </ul>
             </section>
         </div>
-        <!-- Shopping list card Placeholder -->
+        <!-- Shopping list card -->
         <div class="col-4">
             <section class="notebook-card pantry-card">
                 <h2 class="text-center">Shopping list</h2>
                 <hr>
                 <div>
-                    <form method="post">
+                    <form method="post" action="{% url 'shopping_add' %}">
                         {% csrf_token %}
-                        {{ form.as_p }}
+                        {{ shopping_form|crispy }}
                         <button type="submit" class="btn btn-success">
                             Add ingredient
                         </button>
