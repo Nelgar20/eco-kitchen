@@ -6,6 +6,7 @@ from django.views.generic import ListView
 from .mealdb_api import mealdb
 from .mealdb_api.mealdb import MealDBError
 from .models import SavedRecipes
+from food_manager.services import get_missing_ingredients
 
 
 def recipes_list(request):
@@ -55,6 +56,11 @@ def recipe_detail(request, meal_id):
         raise Http404('Recipe not found.')
 
     ingredients = mealdb.get_ingredients(recipe)
+    
+    available, missing = get_missing_ingredients(
+        user=request.user,
+        recipe_ingredients=ingredients,
+    )
 
     return render(
         request,
@@ -62,6 +68,8 @@ def recipe_detail(request, meal_id):
         {
             'recipe': recipe,
             'ingredients': ingredients,
+            'available': available,
+            'missing': missing
         },
     )
 

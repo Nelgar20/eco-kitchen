@@ -1,12 +1,14 @@
 # Create a function to compare recipes ingredients with pantry items
 
-def clear_ingredient(ingredient):
-    return ingredient.lower().strip()
+def extract_ingredient_name(ingredient):
+    if isinstance(ingredient, dict):
+        return str(ingredient.get('name', ''))
+    return str(ingredient)
 
 
 def get_missing_ingredients(user, recipe_ingredients):
     pantry_ingredients = {
-        clear_ingredient(ingredient.name)
+        extract_ingredient_name(ingredient.name)
         for ingredient in user.pantry_ingredients.all()
     }
 
@@ -14,7 +16,7 @@ def get_missing_ingredients(user, recipe_ingredients):
     missing = []
 
     for recipe_ingredient in recipe_ingredients:
-        ingredient = clear_ingredient(recipe_ingredient)
+        ingredient = extract_ingredient_name(recipe_ingredient)
 
         if not ingredient:
             continue
