@@ -62,3 +62,38 @@ footer p {
     max-width: 450px;
     margin: 0 auto;
 }
+
+/* Food manager app */
+
+.notebook-card {
+  background-color: #fffdf5;
+  border: 1px solid #d9cfb4;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  min-height: 420px;
+}
+
+.pantry-card {
+  border-top: 6px solid #7a9e5f;
+}
+
+.notebook-card {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 30px,
+      rgba(0, 0, 0, 0.06) 31px
+    );
+}
+
+.item-cls {
+    display: flex;
+    gap: 1rem;
+}
+
+.x-btn {
+    font-size: 12px;
+    color: #a80000;
+}

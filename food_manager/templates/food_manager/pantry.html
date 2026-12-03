@@ -1,9 +1,76 @@
-<div class="container">
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div>
     <div class="row">
-        <div class="col-12">
-            <h1>
-                Pantry Items
-            </h1>
+        <!-- Pantry card -->
+        <div class="col-4">
+            <section class="notebook-card pantry-card">
+                <h2 class="text-center">Pantry</h2>
+                <hr>
+                <div>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-success">
+                            Add ingredient
+                        </button>
+                    </form>
+                </div>
+                <hr>
+                <ul>
+                    {% for ingredient in ingredients %}
+                    <li class="item-cls">
+                        <strong>{{ ingredient.name }}</strong>
+
+                        {% if ingredient.quantity %}
+                        — {{ ingredient.quantity }}
+                        {% endif %}
+
+                        <form method="post" action="{% url 'pantry_remove' ingredient.pk %}">
+                            {% csrf_token %}
+                            <a class="x-btn" type="submit">
+                                <i class="fa-solid fa-x"></i>
+                            </a>
+                        </form>
+                    </li>
+                    {% empty %}
+                    <li>Your pantry is empty.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+        <!-- Shopping list card Placeholder -->
+        <div class="col-4">
+            <section class="notebook-card pantry-card">
+                <h2 class="text-center">Shopping list</h2>
+                <hr>
+                <div>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-success">
+                            Add ingredient
+                        </button>
+                    </form>
+                </div>
+                <hr>
+                <ul>
+                    {% for ingredient in ingredients %}
+                    <li>
+                        <strong>{{ ingredient.name }}</strong>
+
+                        {% if ingredient.quantity %}
+                        — {{ ingredient.quantity }}
+                        {% endif %}
+                    </li>
+                    {% empty %}
+                    <li>Your pantry is empty.</li>
+                    {% endfor %}
+                </ul>
+            </section>
         </div>
     </div>
 </div>
+{% endblock %}

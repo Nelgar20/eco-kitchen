@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import PantryIngredientForm
 from .models import PantryIngredients
@@ -12,17 +12,11 @@ def pantry_list(request):
         
         if form.is_valid():
             name = form.cleaned_data['name'].strip().lower()
-            quantity = form.cleaned_data['quantity'].strip()
             
             ingredient, created = PantryIngredients.objects.get_or_create(
                 user=request.user,
                 name=name,
-                defaults={'quantity': quantity},
             )
-            
-            if not created and quantity:
-                ingredient.quantity = quantity
-                ingredient.save()
             
             return redirect('pantry')
     else:
@@ -35,3 +29,9 @@ def pantry_list(request):
             'form': form
         }
     )
+
+
+def pantry_remove(request, pk):
+    ingredient = get_object_or_404(PantryIngredients, pk=pk, user=request.user)
+    ingredient.delete()
+    return redirect('pantry')
