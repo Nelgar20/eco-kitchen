@@ -65,6 +65,11 @@ footer p {
 
 /* Food manager app */
 
+.food-manager-img {
+    background: url('../images/food-manager-img.webp') center no-repeat;
+    background-size: cover;
+}
+
 .notebook-card {
   background-color: #fffdf5;
   border: 1px solid #d9cfb4;
@@ -96,4 +101,8 @@ footer p {
 .x-btn {
     font-size: 12px;
     color: #a80000;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
 }

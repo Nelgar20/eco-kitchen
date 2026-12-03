@@ -2,16 +2,19 @@
 {% load crispy_forms_tags %}
 
 {% block content %}
-<div class="container">
-    <div>
-        <h1>Food Manager Dashboard</h1>
-        <p class="lead">
-            Description of dashboard features?
-        </p>
-    </div>
+<section class="container-fliud food-manager-img flex-grow-1">
     <div class="row">
+        <!-- Dashboard -->
+        <div class="col-8 col-sm-8 col-md-6 text-center m-4">
+            <h1>Food Manager Dashboard</h1>
+            <p class="lead">
+                Description of dashboard features?
+            </p>
+        </div>
+    </div>
+    <div class="row m-2 gap-2">
         <!-- Pantry card -->
-        <div class="col-4">
+        <div class="col-7 col-sm-4 col-md-4">
             <section class="notebook-card pantry-card">
                 <h2 class="text-center">Pantry</h2>
                 <hr>
@@ -34,11 +37,11 @@
                         — {{ ingredient.quantity }}
                         {% endif %}
 
-                        <form method="post" action="{% url 'pantry_remove' ingredient.pk %}">
+                        <form method="post" action="{% url 'shopping_remove' ingredient.pk %}">
                             {% csrf_token %}
-                            <a class="x-btn" type="submit">
+                            <button class="x-btn" type="submit" aria-label="Remove">
                                 <i class="fa-solid fa-x"></i>
-                            </a>
+                            </button>
                         </form>
                     </li>
                     {% empty %}
@@ -48,7 +51,7 @@
             </section>
         </div>
         <!-- Shopping list card -->
-        <div class="col-4">
+        <div class="col-7 col-sm-4 col-md-4">
             <section class="notebook-card pantry-card">
                 <h2 class="text-center">Shopping list</h2>
                 <hr>
@@ -64,12 +67,19 @@
                 <hr>
                 <ul>
                     {% for item in items %}
-                    <li>
+                    <li class="item-cls">
                         <strong>{{ item.name }}</strong>
 
                         {% if item.quantity %}
                         — {{ item.quantity }}
                         {% endif %}
+
+                        <form method="post" action="">
+                            {% csrf_token %}
+                            <button class="x-btn" type="submit" aria-label="Remove">
+                                <i class="fa-solid fa-x"></i>
+                            </button>
+                        </form>
                     </li>
                     {% empty %}
                     <li>Your shopping list is empty.</li>
@@ -78,5 +88,5 @@
             </section>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}

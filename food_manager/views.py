@@ -49,3 +49,9 @@ def shopping_add(request):
         )
 
     return redirect('dashboard')
+
+
+def shopping_remove(request, pk):
+    item = get_object_or_404(ShoppingListItems, pk=pk, user=request.user)
+    item.delete()
+    return redirect('dashboard')
