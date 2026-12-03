@@ -1,5 +1,4 @@
 {% extends 'base.html' %}
-{% load static %}
 
 {% block content %}
 <section class="hero-img flex-grow-1">
@@ -12,7 +11,7 @@
                 <p class="col-5 col-md-7 lh-lg mb-4">Plan your meals, manage your pantry, and keep
                     good food from going to waste.</p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a class="btn btn-dark" href="">Recipes</a>
+                    <a class="btn btn-dark" href="{% url 'recipes' %}">Recipes</a>
                     <a class="btn btn-dark" href="{% url 'dashboard' %}">Food Waste Manager</a>
                 </div>
             </div>
