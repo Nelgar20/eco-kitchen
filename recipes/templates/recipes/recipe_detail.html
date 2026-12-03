@@ -2,6 +2,7 @@
 
 {% block content %}
 <div class="container py-5">
+
     <div class="d-flex justify-content-between gap-2 mb-4">
         <a href="{% url 'recipes' %}" class="btn btn-outline-dark">
             Back to recipes
@@ -17,6 +18,7 @@
         {{ error }}
     </div>
     {% else %}
+
     <article>
         <header class="text-center mb-4">
             <h1>{{ recipe.strMeal }}</h1>
@@ -36,18 +38,19 @@
 
         <section class="card mb-5" aria-labelledby="ingredients-heading">
             <div class="row">
+
                 <div class="col-md-4">
                     {% if recipe.strMealThumb %}
                     <img class="img-fluid h-100 w-100" src="{{ recipe.strMealThumb }}" alt="{{ recipe.strMeal }}">
                     {% endif %}
                 </div>
 
-                <div class="card-body col-md-4">
+                <div class="notebook-card col-md-4">
                     <h2 class="card-title" id="ingredients-heading">Ingredients</h2>
-
-                    <ul class="card-text list-group list-group-flush">
+                    <hr>
+                    <ul class="card-text">
                         {% for ingredient in ingredients %}
-                        <li class="list-group-item">
+                        <li>
                             {% if ingredient.measure %}
                             {{ ingredient.measure }}
                             {% endif %}
@@ -60,6 +63,27 @@
                         {% endfor %}
                     </ul>
                 </div>
+
+                <div class="notebook-card col-md-4">
+                    <h3>You have</h3>
+                    <ul>
+                        {% for ingredient in available %}
+                        <li>{{ ingredient.name }}{% if ingredient.measure %} — {{ ingredient.measure }}{% endif %}</li>
+                        {% empty %}
+                        <li>None of these are in your pantry yet.</li>
+                        {% endfor %}
+                    </ul>
+                    <hr>
+                    <h3>Missing</h3>
+                    <ul>
+                        {% for ingredient in missing %}
+                        <li>{{ ingredient.name }}{% if ingredient.measure %} — {{ ingredient.measure }}{% endif %}</li>
+                        {% empty %}
+                        <li>You have everything you need.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
             </div>
         </section>
 
@@ -72,6 +96,7 @@
             <p>No instructions available.</p>
             {% endif %}
         </section>
+        
     </article>
     {% endif %}
 </div>

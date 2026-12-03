@@ -76,14 +76,6 @@ footer p {
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   padding: 1.5rem;
-  min-height: 420px;
-}
-
-.pantry-card {
-  border-top: 6px solid #7a9e5f;
-}
-
-.notebook-card {
   background-image:
     repeating-linear-gradient(
       to bottom,
@@ -91,6 +83,11 @@ footer p {
       transparent 30px,
       rgba(0, 0, 0, 0.06) 31px
     );
+}
+
+.pantry-card {
+  border-top: 6px solid #7a9e5f;
+  min-height: 420px;
 }
 
 .item-cls {
