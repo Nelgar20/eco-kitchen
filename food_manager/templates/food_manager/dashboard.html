@@ -37,7 +37,7 @@
                         — {{ ingredient.quantity }}
                         {% endif %}
 
-                        <form method="post" action="{% url 'shopping_remove' ingredient.pk %}">
+                        <form method="post" action="{% url 'pantry_remove' ingredient.pk %}">
                             {% csrf_token %}
                             <button class="x-btn" type="submit" aria-label="Remove">
                                 <i class="fa-solid fa-x"></i>
@@ -60,7 +60,7 @@
                         {% csrf_token %}
                         {{ shopping_form|crispy }}
                         <button type="submit" class="btn btn-success">
-                            Add ingredient
+                            Add to the list
                         </button>
                     </form>
                 </div>
@@ -74,7 +74,14 @@
                         — {{ item.quantity }}
                         {% endif %}
 
-                        <form method="post" action="">
+                        <form method="post" action="{% url 'shopping_move' item.pk %}">
+                            {% csrf_token %}
+                            <button class="x-btn" type="submit" aria-label="Move to pantry">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </form>
+
+                        <form method="post" action="{% url 'shopping_remove' item.pk %}">
                             {% csrf_token %}
                             <button class="x-btn" type="submit" aria-label="Remove">
                                 <i class="fa-solid fa-x"></i>

@@ -55,3 +55,14 @@ def shopping_remove(request, pk):
     item = get_object_or_404(ShoppingListItems, pk=pk, user=request.user)
     item.delete()
     return redirect('dashboard')
+
+
+def from_shop_to_pantry(request, pk):
+    item = get_object_or_404(ShoppingListItems, pk=pk, user=request.user)
+    
+    PantryIngredients.objects.get_or_create(
+        user=request.user,
+        name=item.name,
+    )
+    item.delete()
+    return redirect('dashboard')
