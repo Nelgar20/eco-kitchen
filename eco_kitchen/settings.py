@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+from django.contrib.messages import constants as messages
 from pathlib import Path
 import os
 import dj_database_url
@@ -29,7 +30,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['127.0.0.1', '.herokuapp.com',]
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.herokuapp.com',]
 
 
 # Application definition
@@ -93,7 +94,6 @@ SITE_ID = 1
 
 ACCOUNT_LOGIN_METHODS = {'username', 'email'}
 ACCOUNT_SIGNUP_FIELDS = ['username*', 'email*', 'email2', 'password1*', 'password2*']
-ACCOUNT_EMAIL_REQUIRED = True
 # Change verification to mandatory before final deployment
 ACCOUNT_EMAIL_VERIFICATION = 'optional'
 ACCOUNT_CHANGE_EMAIL = True
@@ -111,6 +111,15 @@ MEALDB_BASE_URL = "https://www.themealdb.com/api/json/v1"
 
 WSGI_APPLICATION = 'eco_kitchen.wsgi.application'
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.codeinstitute-ide.net/",
+    "https://*.herokuapp.com"
+]
+
+# Change the message tag from error to danger
+MESSAGE_TAGS = {
+    messages.ERROR: 'danger',
+}
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
