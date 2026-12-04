@@ -7,7 +7,7 @@ from recipes.mealdb_api.mealdb import MealDBError
 
 from .forms import PantryIngredientForm, ShoppingListForm
 from .models import PantryIngredients, ShoppingListItems
-from .services import extract_ingredient_name, get_missing_ingredients
+from .services import get_missing_ingredients, clear_ingredient
 
 
 def dashboard(request):
@@ -91,7 +91,7 @@ def add_missing_ingredient(request, meal_id):
     for ingredient in missing:
         _, created = ShoppingListItems.objects.get_or_create(
             user=request.user,
-            name=extract_ingredient_name(ingredient),
+            name=clear_ingredient(ingredient),
         )
         if created:
             item += 1

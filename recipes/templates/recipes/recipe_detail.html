@@ -65,16 +65,25 @@
                 </div>
 
                 <div class="notebook-card col-md-4">
-                    <h3>You have</h3>
+                    <h3 class="text-center">You have</h3>
                     <ul>
                         {% for ingredient in available %}
-                        <li>{{ ingredient.name }}{% if ingredient.measure %} — {{ ingredient.measure }}{% endif %}</li>
+                        <li>{{ ingredient.name }}</li>
                         {% empty %}
                         <li>None of these are in your pantry yet.</li>
                         {% endfor %}
                     </ul>
                     <hr>
-                    <h3>Missing</h3>
+                    <h3 class="text-center">On list</h3>
+                    <ul>
+                        {% for ingredient in on_list %}
+                        <li>{{ ingredient.name }}</li>
+                        {% empty %}
+                        <li>None of these are in your list yet.</li>
+                        {% endfor %}
+                    </ul>
+                    <hr>
+                    <h3 class="text-center">Missing</h3>
                     <ul>
                         {% for ingredient in missing %}
                         <li>{{ ingredient.name }}{% if ingredient.measure %} — {{ ingredient.measure }}{% endif %}</li>

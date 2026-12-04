@@ -57,7 +57,7 @@ def recipe_detail(request, meal_id):
 
     ingredients = mealdb.get_ingredients(recipe)
     
-    available, missing = get_missing_ingredients(
+    available, missing, on_list = get_missing_ingredients(
         user=request.user,
         recipe_ingredients=ingredients,
     )
@@ -70,6 +70,7 @@ def recipe_detail(request, meal_id):
             'ingredients': ingredients,
             'available': available,
             'missing': missing,
+            'on_list': on_list,
         },
     )
 
