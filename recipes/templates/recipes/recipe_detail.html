@@ -7,9 +7,15 @@
         <a href="{% url 'recipes' %}" class="btn btn-outline-dark">
             Back to recipes
         </a>
+        {% if user.is_authenticated %}
         <button class="btn btn-dark save-btn" data-meal-id="{{ recipe.idMeal }}">
             Save recipe
         </button>
+        {% else %}
+        <a class='btn btn-dark' href="{% url 'account_login' %}?next={{ request.path }}">
+            Log in to save
+        </a>
+        {% endif %}
     </div>
 
 

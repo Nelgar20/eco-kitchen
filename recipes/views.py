@@ -61,7 +61,7 @@ def recipe_detail(request, meal_id):
     
     if request.user.is_authenticated:
         available, missing, on_list = get_missing_ingredients(
-            user=request,
+            user=request.user,
             recipe_ingredients=ingredients,
             )
 
