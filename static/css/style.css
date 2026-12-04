@@ -71,7 +71,7 @@ footer p {
 }
 
 .notebook-card {
-  background-color: #fffdf5;
+  background-color: #F5F5DC;
   border: 1px solid #d9cfb4;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -85,7 +85,7 @@ footer p {
     );
 }
 
-.pantry-card {
+.dashB-card {
   border-top: 6px solid #7a9e5f;
   min-height: 420px;
 }

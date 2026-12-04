@@ -69,7 +69,7 @@ def recipe_detail(request, meal_id):
             'recipe': recipe,
             'ingredients': ingredients,
             'available': available,
-            'missing': missing
+            'missing': missing,
         },
     )
 

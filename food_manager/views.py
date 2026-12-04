@@ -1,13 +1,19 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import Http404
+from django.contrib import messages
+
+from recipes.mealdb_api import mealdb
+from recipes.mealdb_api.mealdb import MealDBError
 
 from .forms import PantryIngredientForm, ShoppingListForm
 from .models import PantryIngredients, ShoppingListItems
+from .services import extract_ingredient_name, get_missing_ingredients
 
 
 def dashboard(request):
     pantry_ingredients = request.user.pantry_ingredients.all()
     shopping_items = request.user.shopping_list.all()
-    
+
     context = {
         'ingredients': pantry_ingredients,
         'items': shopping_items,
@@ -59,10 +65,36 @@ def shopping_remove(request, pk):
 
 def from_shop_to_pantry(request, pk):
     item = get_object_or_404(ShoppingListItems, pk=pk, user=request.user)
-    
+
     PantryIngredients.objects.get_or_create(
         user=request.user,
         name=item.name,
     )
     item.delete()
     return redirect('dashboard')
+
+
+def add_missing_ingredient(request, meal_id):
+    try:
+        recipe = mealdb.get_recipe(meal_id)
+    except MealDBError:
+        messages.error(request, 'The recipe cannot be loaded. Try again later.')
+        return redirect('recipe_detail', meal_id=meal_id)
+
+    if recipe is None:
+        raise Http404('Recipe not found')
+
+    ingredients = mealdb.get_ingredients(recipe)
+    _, missing = get_missing_ingredients(request.user, ingredients)
+
+    item = 0
+    for ingredient in missing:
+        _, created = ShoppingListItems.objects.get_or_create(
+            user=request.user,
+            name=extract_ingredient_name(ingredient),
+        )
+        if created:
+            item += 1
+
+    messages.success(request, f'{item} added to your shopping list. ')
+    return redirect('recipe_detail', meal_id=meal_id)

@@ -82,6 +82,14 @@
                         <li>You have everything you need.</li>
                         {% endfor %}
                     </ul>
+                    {% if missing %}
+                    <form method="post" action="{% url 'add_missing' recipe.idMeal %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-dark">
+                            Add to shopping list
+                        </button>
+                    </form>
+                    {% endif %}
                 </div>
 
             </div>
@@ -96,7 +104,7 @@
             <p>No instructions available.</p>
             {% endif %}
         </section>
-        
+
     </article>
     {% endif %}
 </div>
