@@ -85,7 +85,7 @@ def add_missing_ingredient(request, meal_id):
         raise Http404('Recipe not found')
 
     ingredients = mealdb.get_ingredients(recipe)
-    _, missing = get_missing_ingredients(request.user, ingredients)
+    _, missing, _ = get_missing_ingredients(request.user, ingredients)
 
     item = 0
     for ingredient in missing:
