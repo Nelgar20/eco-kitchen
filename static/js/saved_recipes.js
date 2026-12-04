@@ -1,26 +1,3 @@
-// Enable the save functionality to a button
-
-document.addEventListener('DOMContentLoaded', () => {
-    const saveButtons = document.querySelectorAll('.save-btn');
-
-    saveButtons.forEach((button) => {
-        button.addEventListener('click', async () => {
-            const mealId = button.dataset.mealId;
-            const url = `/recipes/saved/${mealId}/save/`;
-
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'X-CSRFToken': getCsrfToken()
-                }
-            });
-
-            const data = await response.json();
-            showToast(data.message, data.success ? 'success' : 'danger');
-        });
-    });
-});
-
 // Enable the remove functionality to a button
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -40,9 +17,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const data = await response.json();
             showToast(data.message, data.success ? 'success' : 'danger');
+
+            if (data.success) {
+                button.closest('.col-12').remove();
+            }
         });
     });
 });
+
+// Enable the toggle functionality to the save-remove button
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.save-btn').forEach((button) => {
+        button.addEventListener('click', async () => {
+            const mealId = button.dataset.mealId;
+            const action = button.dataset.saved === 'true' ? 'remove' : 'save';
+            const url = `/recipes/saved/${mealId}/${action}/`;
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCsrfToken()
+                }
+            });
+
+            const data = await response.json();
+            showToast(data.message, data.success ? 'success' : 'danger');
+
+            if (data.success) {
+                button.dataset.saved = data.saved;
+                button.textContent = data.saved ? 'Remove from saved' : 'Save recipe';
+                button.classList.toggle('btn-dark', !data.saved);
+                button.classList.toggle('btn-outline-dark', data.saved);
+            }
+        });
+    });
+})
 
 // Recover the CSRF Token needed to send it to Django.
 
@@ -85,11 +95,11 @@ function showToast(message, type = 'success') {
     toastBox.querySelector('.toast-body').textContent = message;
 
     container.appendChild(toastBox);
-    
+
     new bootstrap.Toast(toastBox, {
-            autohide: true,
-            delay: 5000
-        }).show();
-    
+        autohide: true,
+        delay: 5000
+    }).show();
+
     toastBox.addEventListener('hidden.bs.toast', () => toastBox.remove());
 }

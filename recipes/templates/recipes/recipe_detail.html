@@ -7,14 +7,18 @@
         <a href="{% url 'recipes' %}" class="btn btn-outline-dark">
             Back to recipes
         </a>
+        {% if recipe %}
         {% if user.is_authenticated %}
-        <button class="btn btn-dark save-btn" data-meal-id="{{ recipe.idMeal }}">
-            Save recipe
+        <button class="btn  save-btn {% if is_saved %}btn-outline-dark{% else %}btn-dark{% endif %}"
+            data-meal-id="{{ recipe.idMeal }}"
+            data-saved="{% if is_saved %}true{% else %}false{% endif %}">
+            {% if is_saved %}Remove from saved{% else %}Save recipe{% endif %}
         </button>
         {% else %}
         <a class='btn btn-dark' href="{% url 'account_login' %}?next={{ request.path }}">
             Log in to save
         </a>
+        {% endif %}
         {% endif %}
     </div>
 

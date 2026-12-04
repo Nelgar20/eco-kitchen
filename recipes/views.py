@@ -1,6 +1,7 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render
 from django.http import Http404, JsonResponse
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
 from .mealdb_api import mealdb
@@ -58,12 +59,17 @@ def recipe_detail(request, meal_id):
     ingredients = mealdb.get_ingredients(recipe)
     
     available, missing, on_list = [], [], []
+    is_saved = False
     
     if request.user.is_authenticated:
         available, missing, on_list = get_missing_ingredients(
             user=request.user,
             recipe_ingredients=ingredients,
-            )
+        )
+        is_saved = SavedRecipes.objects.filter(
+            user=request.user,
+            mealdb_id=meal_id,
+        ).exists()
 
     return render(
         request,
@@ -74,12 +80,22 @@ def recipe_detail(request, meal_id):
             'available': available,
             'missing': missing,
             'on_list': on_list,
+            'is_saved': is_saved
         },
     )
 
 
+@require_POST
 def save_recipe(request, meal_id):
     """ User can save a recipe from the Mealdb api and view it offline """
+    if not request.user.is_authenticated:
+        return JsonResponse(
+            {
+                'success': False,
+                'message': 'Please log in first.'
+            },
+            status= 401
+        )
 
     try:
         recipe = mealdb.get_recipe(meal_id)
@@ -147,16 +163,22 @@ class SavedRecipesView(LoginRequiredMixin, ListView):
         return SavedRecipes.objects.filter(user=self.request.user)
 
 
+@require_POST
 def remove_recipe(request, meal_id):
     """ Remove the user's saved recipe """
+    if not request.user.is_authenticated:
+        return JsonResponse(
+            {
+                'success': False,
+                'message': 'Please log in first.'
+                },
+            status=401
+        )
 
-    saved_recipes = get_object_or_404(
-        SavedRecipes,
+    SavedRecipes.objects.filter(
         user=request.user,
         mealdb_id=meal_id,
-    )
-
-    saved_recipes.delete()
+    ).delete()
 
     return JsonResponse(
         {
