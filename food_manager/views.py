@@ -13,7 +13,6 @@ from .services import get_missing_ingredients, clear_ingredient
 
 
 @login_required
-@require_POST
 def dashboard(request):
     pantry_ingredients = request.user.pantry_ingredients.all()
     shopping_items = request.user.shopping_list.all()
@@ -33,12 +32,13 @@ def pantry_add(request):
     form = PantryIngredientForm(request.POST)
 
     if form.is_valid():
-        name = form.cleaned_data['name'].strip().lower()
-
-        ingredient, created = PantryIngredients.objects.get_or_create(
+        PantryIngredients.objects.get_or_create(
             user=request.user,
-            name=name,
+            name=form.cleaned_data['name'],
         )
+    else:
+        for error in form.errors.get('name', []):
+            messages.error(request, error)
 
     return redirect('dashboard')
 
@@ -57,12 +57,13 @@ def shopping_add(request):
     form = ShoppingListForm(request.POST)
 
     if form.is_valid():
-        name = form.cleaned_data['name'].strip().lower()
-
-        item, created = ShoppingListItems.objects.get_or_create(
+        ShoppingListItems.objects.get_or_create(
             user=request.user,
-            name=name,
+            name=form.cleaned_data['name'],
         )
+    else:
+        for error in form.errors.get('name', []):
+            messages.error(request, error)
 
     return redirect('dashboard')
 
