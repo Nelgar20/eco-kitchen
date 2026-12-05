@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'recipes',
     'profiles',
     'food_manager',
+    'stripe'
 ]
 
 
@@ -111,6 +112,11 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 # The MealDB API
 MEALDB_API_KEY = os.environ.get('MEALDB_API_KEY', '1')
 MEALDB_BASE_URL = "https://www.themealdb.com/api/json/v1"
+
+# Stripe
+STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY')
+STRIPE_PRICE_ID = os.environ.get('STRIPE_PRICE_ID')
+STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET')
 
 WSGI_APPLICATION = 'eco_kitchen.wsgi.application'
 
