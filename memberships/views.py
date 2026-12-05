@@ -1,3 +1,5 @@
 from django.shortcuts import render
 
-# Create your views here.
+
+def premium_plans(request):
+    return render(request, 'memberships/premium_plans.html')
