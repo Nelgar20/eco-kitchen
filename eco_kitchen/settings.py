@@ -54,7 +54,8 @@ INSTALLED_APPS = [
     'recipes',
     'profiles',
     'food_manager',
-    'stripe'
+    'stripe',
+    'memberships'
 ]
 
 
