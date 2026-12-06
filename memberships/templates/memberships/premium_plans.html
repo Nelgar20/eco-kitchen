@@ -1,8 +1,58 @@
-<div class="container">
-    <div class="row">
-        <h1>Premium plans</h1>
-        <div class="col-4"></div>
-        <div class="col-4"></div>
-        <div class="col-4"></div>
+{% extends "base.html" %}
+
+{% block title %}Membership{% endblock %}
+
+{% block content %}
+<section class="membership-bg flex-grow-1 py-5">
+    <div class="container">
+        <h1 class="text-center mb-5">Membership</h1>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="membership-card membership-visitor h-100 d-flex flex-column">
+                    <h2 class="text-center mb-4">Visitor</h2>
+                    <p class="text-center">Browse recipes and read the details.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="membership-card membership-free h-100 d-flex flex-column">
+                    <h2 class="text-center mb-4">Free account</h2>
+                    <p class="text-center">Register or log in to save up to 3 recipes.</p>
+                    {% if not user.is_authenticated %}
+                    <div class="mt-auto d-flex justify-content-center gap-2">
+                        <a href="{% url 'account_signup' %}" class="btn btn-register">Register</a>
+                        <a href="{% url 'account_login' %}" class="btn btn-login">Login</a>
+                    </div>
+                    {% else %}
+                    <p class="mb-0"><strong>You are currently using a free account</strong></p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="membership-card membership-premium h-100 d-flex flex-column">
+                    <h2 class="text-center mb-4">Premium</h2>
+                    <p class="text-center">
+                        Unlimited saved recipes and the Food Manager. Keep your
+                        pantry and shopping list in one place, and see at a glance
+                        what each recipe needs.
+                    </p>
+                    <div class="mt-auto text-center">
+                        {% if not user.is_authenticated %}
+                        <a href="{% url 'account_login' %}" class="btn btn-premium">Log in to upgrade</a>
+                        {% elif is_premium %}
+                        <p class="mb-0"><strong>You are premium. Thank you!</strong></p>
+                        {% else %}
+                        <form method="post" action="{% url 'premium_checkout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-premium">Upgrade</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+{% endblock %}

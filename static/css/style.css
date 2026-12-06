@@ -103,3 +103,64 @@ footer p {
     padding: 0;
     margin: 0;
 }
+
+/* Membership app */
+
+
+.membership-bg {
+    background:
+        linear-gradient(rgba(255, 253, 245, 0.45), rgba(255, 253, 245, 0.45)),
+        url('../images/membership-bg.webp') center / cover no-repeat;
+}
+
+.membership-card {
+    background-color: #F5F5DC;
+    border: 1px solid #d9cfb4;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    padding: 1.5rem;
+    min-height: 320px;
+}
+
+.membership-visitor { border-top: 6px solid #b8b0a0; }
+.membership-free    { border-top: 6px solid #7a9e5f; }
+.membership-premium { border-top: 6px solid #d4a017; }
+
+.btn-premium {
+    background-color: #DAA520;
+    border: 2px solid #DAA520;
+    color: #212529;
+    font-weight: 600;
+}
+.btn-premium:hover,
+.btn-premium:focus {
+    background-color: #c4941a;
+    border-color: #c4941a;
+    color: #212529;
+}
+
+.btn-register {
+    background-color: #7a9e5f;
+    border: 2px solid #7a9e5f;
+    color: #212529;
+    font-weight: 600;
+}
+.btn-register:hover,
+.btn-register:focus {
+    background-color: #688a4f;
+    border-color: #688a4f;
+    color: #fff;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 2px solid #2b2f36;
+    color: #2b2f36;
+    font-weight: 600;
+}
+.btn-login:hover,
+.btn-login:focus {
+    background-color: #2b2f36;
+    border-color: #2b2f36;
+    color: #fff;
+}
