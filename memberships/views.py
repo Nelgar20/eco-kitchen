@@ -56,8 +56,33 @@ def checkout(request):
 @login_required
 def checkout_success(request):
     """ The user get redirect from Stripe, waiting for webhook """
-    
+
     messages.success(request,
                      'Thank you. As soon as Stripe confirms the payment, '
                      'you will be able to use the premium features')
     return redirect('premium_plans')
+
+@login_required
+def portal(request):
+    """ Let the user manage or cancel the subscription on stripe """
+
+    membership = Membership.objects.filter(user=request.user).first()
+
+    if not membership or not membership.stripe_customer_id:
+        messages.error(request, 'No subscription found.')
+        return redirect('premium_plans')
+
+    client = stripe.StripeClient(settings.STRIPE_SECRET_KEY)
+
+    try:
+        session = client.v1.billing_portal.sessions.create(params={
+            'customer': membership.stripe_customer_id,
+            'return_url': request.build_absolute_uri(
+                reverse('premium_plans')
+            ),
+        })
+    except Exception:
+        messages.error(request, 'Sorry, the page is not available. '
+                       'Try again later')
+        return redirect('premium_plans')
+    return redirect(session.url)
