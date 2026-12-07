@@ -1,6 +1,8 @@
 {% load static %}
 {% url 'home' as home_url %}
 {% url 'profile' as profile_url %}
+{% url 'recipes' as recipes_url %}
+{% url 'premium_plans' as membership_url %}
 {% url 'account_login' as login_url %}
 {% url 'account_signup' as signup_url %}
 {% url 'account_logout' as logout_url %}
@@ -48,17 +50,22 @@
                         <a class="nav-link {% if request.path == home_url %}active" aria-current="page{% endif %}"
                             href="{% url 'home' %}">Home</a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Food Manager
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == recipes_url %}active" aria-current="page{% endif %}"
+                            href="{% url 'recipes' %}">Recipes</a>
+                    </li>
+                    {% if is_premium %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == dashboard_url %}active" aria-current="page{% endif %}"
+                            href="{% url 'dashboard' %}">Food Manager</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == membership_url %}active" aria-current="page{% endif %}"
+                            href="{% url 'premium_plans' %}">
+                            Membership
+                            {% if is_premium %}<span class="badge text-bg-warning ms-1">Premium</span>{% endif %}
                         </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a></li>
-                            <li><a class="dropdown-item" href="{% url 'recipes' %}">Recipes</a>
-                            </li>
-                        </ul>
-
                     </li>
                     {% if user.is_authenticated %}
                     <li class="nav-item">
