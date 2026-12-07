@@ -32,7 +32,7 @@ footer p {
 
 /* Home app*/
 .hero-img {
-    background: url('../images/ecokitchen-hero.webp') center no-repeat;
+    background: url('https://res.cloudinary.com/ydydnkci/image/upload/v1796672537/ecokitchen-hero.webp') center no-repeat;
     background-size: cover;
 }
 
@@ -53,7 +53,7 @@ footer p {
 /* Recipes app */
 
 .recipes-bg {
-    background: url('../images/recipes-bg.webp') center no-repeat;
+    background: url('https://res.cloudinary.com/ydydnkci/image/upload/v1796672011/recipes-bg.webp') center no-repeat;
     background-size: cover;
 }
 
@@ -83,7 +83,7 @@ footer p {
 /* Food manager app */
 
 .food-manager-img {
-    background: url('../images/food-manager-img.webp') center no-repeat;
+    background: url('https://res.cloudinary.com/ydydnkci/image/upload/v1796672011/food-manager-img.webp') center no-repeat;
     background-size: cover;
 }
 
@@ -136,7 +136,7 @@ footer p {
 .membership-bg {
     background:
         linear-gradient(rgba(255, 253, 245, 0.45), rgba(255, 253, 245, 0.45)),
-        url('../images/membership-bg.webp') center / cover no-repeat;
+        url('https://res.cloudinary.com/ydydnkci/image/upload/v1796672011/membership-bg.webp') center / cover no-repeat;
 }
 
 .membership-card {
