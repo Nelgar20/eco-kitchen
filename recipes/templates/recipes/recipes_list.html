@@ -13,11 +13,16 @@
         <!-- Search recipe form -->
         <form method="get" class="mb-5" role="search">
             <label for="search-recipe" class="form-label">
-                Ingredient
+                Search
             </label>
             <div class="input-group">
-                <input type="search" id="search-recipe" name="q" class="form-control" placeholder="Ingredient..."
-                    value="{{ query }}" required>
+                <select name="by" class="form-select flex-grow-0 w-auto" aria-label="Search by">
+                    <option value="ingredient" {% if search_by == 'ingredient' %}selected{% endif %}>Ingredient</option>
+                    <option value="category" {% if search_by == 'category' %}selected{% endif %}>Category</option>
+                    <option value="area" {% if search_by == 'area' %}selected{% endif %}>Cuisine</option>
+                </select>
+                <input type="search" id="search-recipe" name="q" class="form-control"
+                    placeholder="Ingredient, Category or Cuisine" value="{{ query }}" required>
                 <button type="submit" class="btn btn-dark">
                     Search
                 </button>
@@ -32,7 +37,10 @@
         {% elif query %}
         <section class="mb-5" aria-labelledby="heading-search-results">
             <h2 class="mb-4" id="heading-search-results">
-                Recipes containing "{{ query }}"
+                {% if search_by == 'category' %}Recipes in category
+                {% elif search_by == 'area' %}Recipes from
+                {% else %}Recipes containing
+                {% endif %} "{{ query }}"
             </h2>
 
             <div class="row g-4">
@@ -74,7 +82,7 @@
                 <div class="col-12">
                     <p class="alert alert-info">
                         No recipes found with "{{ query }}".
-                        Try with another ingredient.
+                        Try with another search.
                     </p>
                 </div>
                 {% endfor %}

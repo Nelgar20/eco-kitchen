@@ -58,19 +58,20 @@ def get_categories():
 
 def filter_by_ingredient(ingredient):
     """ Get recipes filtered by ingredient """
+    ingredient = ingredient.strip().replace(' ', '_')
     data = _get('filter.php', params={'i': ingredient})
     return _recipes(data)
 
 
 def filter_by_category(category):
     """ Get recipes filtered by category """
-    data = _get('filter.php', params={'c': category})
+    data = _get('filter.php', params={'c': category.strip().title()})
     return _recipes(data)
 
 
 def filter_by_area(area):
     """ Get recipes filtered by cuisine style """
-    data = _get('filter.php', params={'a': area})
+    data = _get('filter.php', params={'a': area.strip().title()})
     return _recipes(data)
 
 

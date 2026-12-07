@@ -11,16 +11,26 @@ from food_manager.services import get_missing_ingredients
 from memberships.premium import user_is_premium, FREE_SAVE_LIMIT
 
 
+SEARCH_TYPES = {
+    'ingredient': mealdb.filter_by_ingredient,
+    'category': mealdb.filter_by_category,
+    'area': mealdb.filter_by_area,
+}
+
+
 def recipes_list(request):
     """ Display a list of recipes or a random recipe """
 
     query = request.GET.get('q', '').strip()
+    search_by = request.GET.get('by', 'ingredient')
+    if search_by not in SEARCH_TYPES:
+        search_by = 'ingredient'
     recipes = []
     error = None
 
     if query:
         try:
-            recipes = mealdb.filter_by_ingredient(query)
+            recipes = SEARCH_TYPES[search_by](query)
         except MealDBError:
             error = 'Sorry, something went wrong.'
 
@@ -37,6 +47,7 @@ def recipes_list(request):
             'recipes': recipes,
             'error': error,
             'random_recipe': random_recipe,
+            'search_by': search_by,
         }
     )
 
@@ -64,10 +75,6 @@ def recipe_detail(request, meal_id):
     show_comparison = user_is_premium(request.user)
     
     if request.user.is_authenticated:
-        available, missing, on_list = get_missing_ingredients(
-            user=request.user,
-            recipe_ingredients=ingredients,
-        )
         is_saved = SavedRecipes.objects.filter(
             user=request.user,
             mealdb_id=meal_id,
@@ -119,7 +126,7 @@ def save_recipe(request, meal_id):
         return JsonResponse({
             'success': False,
             'message': f'Free accounts can save up to {FREE_SAVE_LIMIT} '
-            'recipes. For more upgrade to premium'
+            'recipes. Upgrade to premium to save more'
         }, status=403)
 
     try:
