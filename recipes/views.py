@@ -8,6 +8,7 @@ from .mealdb_api import mealdb
 from .mealdb_api.mealdb import MealDBError
 from .models import SavedRecipes
 from food_manager.services import get_missing_ingredients
+from memberships.premium import user_is_premium, FREE_SAVE_LIMIT
 
 
 def recipes_list(request):
@@ -94,8 +95,21 @@ def save_recipe(request, meal_id):
                 'success': False,
                 'message': 'Please log in first.'
             },
-            status= 401
+            status=401
         )
+    
+    already_saved = SavedRecipes.objects.filter(
+        user=request.user, mealdb_id=meal_id
+    ).exists()
+    
+    if (not already_saved and not user_is_premium(request.user) 
+        and SavedRecipes.objects.filter(
+            user=request.user).count() >= FREE_SAVE_LIMIT):
+        return JsonResponse({
+            'success': False,
+            'message': f'Free accounts can save up to {FREE_SAVE_LIMIT} '
+            'recipes. For more upgrade to premium'
+        }, status=403)
 
     try:
         recipe = mealdb.get_recipe(meal_id)
