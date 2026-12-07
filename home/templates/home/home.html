@@ -4,25 +4,27 @@
 
 {% block content %}
 <section class="hero-img flex-grow-1">
-    <div class="container py-5">
-        <div class="row">
-            <div class="col-12 col-md-7 col-lg-5 pt-5">
+    <div class="container py-4 py-md-5">
+        <div class="row align-items-end align-items-md-start hero-row">
+            <div class="col-10 col-sm-8 col-md-5 col-lg-5 pt-md-5">
 
-                <h1 class="display-4 mb-4">EcoKitchen</h1>
+                <div class="hero-panel">
+                    <h1 class="display-4 mb-3">EcoKitchen</h1>
 
-                <p class="col-5 col-md-7 lead lh-lg mb-4 pt-5">
-                    Search recipes by ingredient and turn what's
-                    already in your kitchen into your next meal.
-                </p>
+                    <p class="lead lh-base mb-3">
+                        Search recipes by ingredient and turn what's
+                        already in your kitchen into your next meal.
+                    </p>
 
-                <p class="col-5 col-md-7 lh-lg mb-4">
-                    With Premium, keep your pantry and shopping list in one place,
-                    see what's missing from every recipe, and waste less food.
-                </p>
+                    <p class="lead lh-base mb-4">
+                        With Premium, keep your pantry and shopping list in one place,
+                        see what's missing from every recipe, and waste less food.
+                    </p>
 
-                <div class="d-flex flex-wrap gap-3">
-                    <a class="btn btn-dark" href="{% url 'recipes' %}">Recipes</a>
-                    <a class="btn btn-dark" href="{% url 'dashboard' %}">Food Waste Manager</a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-dark" href="{% url 'recipes' %}">Recipes</a>
+                        <a class="btn btn-dark" href="{% url 'dashboard' %}">Food Manager</a>
+                    </div>
                 </div>
 
             </div>
