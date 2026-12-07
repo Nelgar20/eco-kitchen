@@ -42,7 +42,7 @@
                         {% if not user.is_authenticated %}
                         <a href="{% url 'account_login' %}" class="btn btn-premium">Log in to upgrade</a>
                         {% elif is_premium %}
-                        <p class="mb-0"><strong>You are premium. Thank you!</strong></p>
+                        <p><strong>You are premium. Thank you!</strong></p>
                         <form method="post" action="{% url 'premium_portal' %}">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-premium">Manage membership</button>
