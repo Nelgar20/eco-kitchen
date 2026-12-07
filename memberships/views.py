@@ -3,6 +3,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.conf import settings
 from django.urls import reverse
+from django.views.decorators.http import require_POST
+
 from .models import Membership
 from .premium import user_is_premium
 
@@ -15,6 +17,7 @@ def premium_plans(request):
     return render(request, 'memberships/premium_plans.html')
 
 
+@require_POST
 @login_required
 def checkout(request):
     """ Send the user to stripe for payment """
@@ -63,6 +66,7 @@ def checkout_success(request):
     return redirect('premium_plans')
 
 
+@require_POST
 @login_required
 def portal(request):
     """ Let the user manage or cancel the subscription on stripe """
