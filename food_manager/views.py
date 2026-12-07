@@ -2,9 +2,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import Http404
 from django.contrib import messages
 from django.views.decorators.http import require_POST
-from django.contrib.auth.decorators import login_required
 
-from memberships.context_processor import user_is_premium
+from memberships.premium import premium_required
 from recipes.mealdb_api import mealdb
 from recipes.mealdb_api.mealdb import MealDBError
 
@@ -13,7 +12,7 @@ from .models import PantryIngredients, ShoppingListItems
 from .services import get_missing_ingredients, clear_ingredient
 
 
-@login_required
+@premium_required
 def dashboard(request):
     pantry_ingredients = request.user.pantry_ingredients.all()
     shopping_items = request.user.shopping_list.all()
@@ -27,7 +26,7 @@ def dashboard(request):
     return render(request, 'food_manager/dashboard.html', context)
 
 
-@login_required
+@premium_required
 @require_POST
 def pantry_add(request):
     form = PantryIngredientForm(request.POST)
@@ -44,7 +43,7 @@ def pantry_add(request):
     return redirect('dashboard')
 
 
-@login_required
+@premium_required
 @require_POST
 def pantry_remove(request, pk):
     ingredient = get_object_or_404(PantryIngredients, pk=pk, user=request.user)
@@ -52,7 +51,7 @@ def pantry_remove(request, pk):
     return redirect('dashboard')
 
 
-@login_required
+@premium_required
 @require_POST
 def shopping_add(request):
     form = ShoppingListForm(request.POST)
@@ -69,7 +68,7 @@ def shopping_add(request):
     return redirect('dashboard')
 
 
-@login_required
+@premium_required
 @require_POST
 def shopping_remove(request, pk):
     item = get_object_or_404(ShoppingListItems, pk=pk, user=request.user)
@@ -77,7 +76,7 @@ def shopping_remove(request, pk):
     return redirect('dashboard')
 
 
-@login_required
+@premium_required
 @require_POST
 def from_shop_to_pantry(request, pk):
     item = get_object_or_404(ShoppingListItems, pk=pk, user=request.user)
@@ -90,7 +89,7 @@ def from_shop_to_pantry(request, pk):
     return redirect('dashboard')
 
 
-@login_required
+@premium_required
 @require_POST
 def add_missing_ingredient(request, meal_id):
     try:
