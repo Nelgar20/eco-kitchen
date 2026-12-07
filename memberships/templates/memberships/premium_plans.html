@@ -24,7 +24,7 @@
                         <a href="{% url 'account_signup' %}" class="btn btn-register">Register</a>
                         <a href="{% url 'account_login' %}" class="btn btn-login">Login</a>
                     </div>
-                    {% else %}
+                    {% elif not is_premium %}
                     <p class="text-center mb-0"><strong>You are currently using a free account</strong></p>
                     {% endif %}
                 </div>
@@ -43,6 +43,10 @@
                         <a href="{% url 'account_login' %}" class="btn btn-premium">Log in to upgrade</a>
                         {% elif is_premium %}
                         <p class="mb-0"><strong>You are premium. Thank you!</strong></p>
+                        <form method="post" action="{% url 'premium_portal' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-premium">Manage membership</button>
+                        </form>
                         {% else %}
                         <form method="post" action="{% url 'premium_checkout' %}">
                             {% csrf_token %}

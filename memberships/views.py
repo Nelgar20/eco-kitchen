@@ -62,6 +62,7 @@ def checkout_success(request):
                      'you will be able to use the premium features')
     return redirect('premium_plans')
 
+
 @login_required
 def portal(request):
     """ Let the user manage or cancel the subscription on stripe """
