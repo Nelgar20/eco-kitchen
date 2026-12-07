@@ -50,6 +50,18 @@ footer p {
     max-width: 500px;
 }
 
+/* Recipes app */
+
+.recipe-img {
+    object-fit: cover;
+    min-height: 280px;
+}
+
+.recipe-instructions {
+    max-width: 800px;
+    line-height: 1.7;
+}
+
 /* Profile app */
 
 .profile-card {

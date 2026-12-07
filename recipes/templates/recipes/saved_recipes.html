@@ -20,7 +20,7 @@
             <div class="col-12 col-md-6 col-lg-4">
                 <article class="card h-100 shadow-sm">
                     <img class="card-img-top" src="{{ saved_recipe.img_url }}" alt="{{ saved_recipe.title }}">
-                    <div class="card-body">
+                    <div class="card-body d-flex flex-column">
                         <h2 class="card-title h5">
                             {{ saved_recipe.title }}
                         </h2>
@@ -37,8 +37,8 @@
                         </p>
                         {% endif %}
 
-                        <div class="d-flex gap-2 mt-4">
-                            <a href="{% url 'recipe_detail' meal_id=saved_recipe.mealdb_id %}"
+                        <div class="d-flex gap-2 mt-auto pt-4">
+                            <a href="{% url 'recipe_detail' meal_id=saved_recipe.mealdb_id %}?from=saved"
                                 class="btn btn-dark">
                                 View recipe
                             </a>

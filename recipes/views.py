@@ -56,11 +56,12 @@ def recipe_detail(request, meal_id):
 
     if recipe is None:
         raise Http404('Recipe not found.')
-
+    
     ingredients = mealdb.get_ingredients(recipe)
     
     available, missing, on_list = [], [], []
     is_saved = False
+    show_comparison = user_is_premium(request.user)
     
     if request.user.is_authenticated:
         available, missing, on_list = get_missing_ingredients(
@@ -71,6 +72,14 @@ def recipe_detail(request, meal_id):
             user=request.user,
             mealdb_id=meal_id,
         ).exists()
+    
+    if show_comparison:
+        available, missing, on_list = get_missing_ingredients(
+            user=request.user,
+            recipe_ingredients=ingredients,
+        )
+    
+    from_saved = request.GET.get('from') == 'saved'
 
     return render(
         request,
@@ -81,7 +90,9 @@ def recipe_detail(request, meal_id):
             'available': available,
             'missing': missing,
             'on_list': on_list,
-            'is_saved': is_saved
+            'is_saved': is_saved,
+            'show_comparison': show_comparison,
+            'from_saved': from_saved,
         },
     )
 
