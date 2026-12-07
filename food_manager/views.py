@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 
+from memberships.context_processor import user_is_premium
 from recipes.mealdb_api import mealdb
 from recipes.mealdb_api.mealdb import MealDBError
 
