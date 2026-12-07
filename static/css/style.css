@@ -109,7 +109,16 @@ footer p {
 
 .item-cls {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 1rem;
+    max-width: 18rem;
+}
+
+.item-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
 .x-btn {

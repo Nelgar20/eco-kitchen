@@ -39,12 +39,14 @@
                         — {{ ingredient.quantity }}
                         {% endif %}
 
-                        <form method="post" action="{% url 'pantry_remove' ingredient.pk %}">
-                            {% csrf_token %}
-                            <button class="x-btn" type="submit" aria-label="Remove">
-                                <i class="fa-solid fa-x"></i>
-                            </button>
-                        </form>
+                        <div class="item-actions">
+                            <form method="post" action="{% url 'pantry_remove' ingredient.pk %}">
+                                {% csrf_token %}
+                                <button class="x-btn" type="submit" aria-label="Remove">
+                                    <i class="fa-solid fa-x"></i>
+                                </button>
+                            </form>
+                        </div>
                     </li>
                     {% empty %}
                     <li>Your pantry is empty.</li>
@@ -76,19 +78,21 @@
                         — {{ item.quantity }}
                         {% endif %}
 
-                        <form method="post" action="{% url 'shopping_move' item.pk %}">
-                            {% csrf_token %}
-                            <button class="x-btn" type="submit" aria-label="Move to pantry">
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </button>
-                        </form>
+                        <div class="item-actions">
+                            <form method="post" action="{% url 'shopping_move' item.pk %}">
+                                {% csrf_token %}
+                                <button class="x-btn" type="submit" aria-label="Move to pantry">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                            </form>
 
-                        <form method="post" action="{% url 'shopping_remove' item.pk %}">
-                            {% csrf_token %}
-                            <button class="x-btn" type="submit" aria-label="Remove">
-                                <i class="fa-solid fa-x"></i>
-                            </button>
-                        </form>
+                            <form method="post" action="{% url 'shopping_remove' item.pk %}">
+                                {% csrf_token %}
+                                <button class="x-btn" type="submit" aria-label="Remove">
+                                    <i class="fa-solid fa-x"></i>
+                                </button>
+                            </form>
+                        </div>
                     </li>
                     {% empty %}
                     <li>Your shopping list is empty.</li>
