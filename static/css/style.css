@@ -52,6 +52,11 @@ footer p {
 
 /* Recipes app */
 
+.recipes-bg {
+    background: url('../images/recipes-bg.webp') center no-repeat;
+    background-size: cover;
+}
+
 .recipe-img {
     object-fit: cover;
     min-height: 280px;

@@ -1,66 +1,65 @@
 {% extends 'base.html' %}
 
+{% block title %}Saved recipes | EcoKitchen{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <header class="text-center mb-5">
-        <h1>Saved Recipes</h1>
-    </header>
+<section class="recipes-bg flex-grow-1">
+    <div class="container py-5">
+        <header class="text-center mb-5">
+            <h1>Saved Recipes</h1>
+        </header>
 
-    <!-- Display saved recipes -->
-    {% if error %}
-    <div class="alert alert-danger" role="alert">
-        {{ error }}
-    </div>
+        <!-- Display saved recipes -->
+        {% elif saved_recipes %}
+        <section class="mb-5" aria-labelledby="saved-recipes">
+            <div class="row g-4" id="saved-recipes">
+                <h2 class="visually-hidden" id="saved-recipes">Your saved recipes</h2>
+                {% for saved_recipe in saved_recipes %}
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="card h-100 shadow-sm">
+                        <img class="card-img-top" src="{{ saved_recipe.img_url }}" alt="{{ saved_recipe.title }}">
+                        <div class="card-body d-flex flex-column">
+                            <h2 class="card-title h5">
+                                {{ saved_recipe.title }}
+                            </h2>
 
-    {% elif saved_recipes %}
-    <section class="mb-5" aria-labelledby="saved-recipes">
-        <div class="row g-4" id="saved-recipes">
-            {% for saved_recipe in saved_recipes %}
-            <div class="col-12 col-md-6 col-lg-4">
-                <article class="card h-100 shadow-sm">
-                    <img class="card-img-top" src="{{ saved_recipe.img_url }}" alt="{{ saved_recipe.title }}">
-                    <div class="card-body d-flex flex-column">
-                        <h2 class="card-title h5">
-                            {{ saved_recipe.title }}
-                        </h2>
+                            {% if saved_recipe.category %}
+                            <p class="card-text mb-1 text-body-secondary">
+                                Category: {{ saved_recipe.category }}
+                            </p>
+                            {% endif %}
 
-                        {% if saved_recipe.category %}
-                        <p class="card-text mb-1 text-body-secondary">
-                            Category: {{ saved_recipe.category }}
-                        </p>
-                        {% endif %}
+                            {% if saved_recipe.area %}
+                            <p class="card-text mb-1 text-body-secondary">
+                                Cuisine: {{ saved_recipe.area }}
+                            </p>
+                            {% endif %}
 
-                        {% if saved_recipe.area %}
-                        <p class="card-text mb-1 text-body-secondary">
-                            Cuisine: {{ saved_recipe.area }}
-                        </p>
-                        {% endif %}
-
-                        <div class="d-flex gap-2 mt-auto pt-4">
-                            <a href="{% url 'recipe_detail' meal_id=saved_recipe.mealdb_id %}?from=saved"
-                                class="btn btn-dark">
-                                View recipe
-                            </a>
-                            <button class="btn btn-dark remove-btn" data-meal-id="{{ saved_recipe.mealdb_id }}">
-                                Remove recipe
-                            </button>
+                            <div class="d-flex gap-2 mt-auto pt-4">
+                                <a href="{% url 'recipe_detail' meal_id=saved_recipe.mealdb_id %}?from=saved"
+                                    class="btn btn-dark">
+                                    View recipe
+                                </a>
+                                <button class="btn btn-dark remove-btn" data-meal-id="{{ saved_recipe.mealdb_id }}">
+                                    Remove recipe
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                </article>
+                    </article>
+                </div>
+                {% endfor %}
             </div>
-            {% endfor %}
+        </section>
+        {% else %}
+        <div>
+            <p class="alert alert-info">
+                No recipes saved yet.
+            </p>
+            <a href="{% url 'recipes' %}" class="btn btn-dark mt-3">
+                Browse recipes
+            </a>
         </div>
-    </section>
-    {% else %}
-    <div class="col-12">
-        <p class="alert alert-info">
-            No recipes saved yet.
-        </p>
-        <a href="{% url 'recipes' %}" class="btn btn-dark mt-3">
-            Browse recipes
-        </a>
+        {% endif %}
     </div>
-    {% endif %}
-</div>
+</section>
 {% endblock %}

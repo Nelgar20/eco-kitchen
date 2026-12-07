@@ -3,129 +3,131 @@
 {% block title %}{{ recipe.strMeal|default:"Recipe" }} | EcoKitchen{% endblock %}
 
 {% block content %}
-<div class="container py-5">
+<section class="recipes-bg flex-grow-1">
+    <div class="container py-5">
 
-    <div class="d-flex justify-content-between gap-2 mb-4">
-        {% if from_saved %}
-        <a href="{% url 'saved_recipes' %}" class="btn btn-outline-dark">
-            Back to saved recipes
-        </a>
-        {% else %}
-        <a href="{% url 'recipes' %}" class="btn btn-outline-dark">
-            Back to recipes
-        </a>
-        {% endif %}
-        {% if recipe %}
-        {% if user.is_authenticated %}
-        <button class="btn save-btn {% if is_saved %}btn-outline-dark{% else %}btn-dark{% endif %}"
-            data-meal-id="{{ recipe.idMeal }}"
-            data-saved="{% if is_saved %}true{% else %}false{% endif %}">
-            {% if is_saved %}Remove from saved{% else %}Save recipe{% endif %}
-        </button>
-        {% else %}
-        <a class="btn btn-dark" href="{% url 'account_login' %}?next={{ request.path }}">
-            Log in to save
-        </a>
-        {% endif %}
-        {% endif %}
-    </div>
-
-    {% if error %}
-    <div class="alert alert-danger" role="alert">
-        {{ error }}
-    </div>
-    {% else %}
-
-    <article>
-        <header class="text-center mb-4">
-            <h1>{{ recipe.strMeal }}</h1>
-
-            {% if recipe.strCategory %}
-            <p class="mb-1">Category: {{ recipe.strCategory }}</p>
+        <div class="d-flex justify-content-between gap-2 mb-4">
+            {% if from_saved %}
+            <a href="{% url 'saved_recipes' %}" class="btn btn-outline-dark">
+                Back to saved recipes
+            </a>
+            {% else %}
+            <a href="{% url 'recipes' %}" class="btn btn-outline-dark">
+                Back to recipes
+            </a>
             {% endif %}
-
-            {% if recipe.strArea %}
-            <p class="mb-1">Cuisine: {{ recipe.strArea }}</p>
+            {% if recipe %}
+            {% if user.is_authenticated %}
+            <button class="btn save-btn {% if is_saved %}btn-outline-dark{% else %}btn-dark{% endif %}"
+                data-meal-id="{{ recipe.idMeal }}" data-saved="{% if is_saved %}true{% else %}false{% endif %}">
+                {% if is_saved %}Remove from saved{% else %}Save recipe{% endif %}
+            </button>
+            {% else %}
+            <a class="btn btn-dark" href="{% url 'account_login' %}?next={{ request.path }}">
+                Log in to save
+            </a>
             {% endif %}
-        </header>
+            {% endif %}
+        </div>
 
-        <section class="{% if show_comparison %}card {% endif %}mb-5" aria-labelledby="ingredients-heading">
-            <div class="row {% if not show_comparison %}justify-content-center{% endif %}">
+        {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+        {% else %}
 
-                <div class="col-md-4">
-                    {% if recipe.strMealThumb %}
-                    <img class="img-fluid h-100 w-100" src="{{ recipe.strMealThumb }}" alt="{{ recipe.strMeal }}">
-                    {% endif %}
-                </div>
+        <article>
+            <header class="text-center mb-4">
+                <h1>{{ recipe.strMeal }}</h1>
 
-                <div class="notebook-card col-md-4">
-                    <h2 class="card-title" id="ingredients-heading">Ingredients</h2>
-                    <hr>
-                    <ul class="card-text">
-                        {% for ingredient in ingredients %}
-                        <li>
-                            {% if ingredient.measure %}{{ ingredient.measure }}{% endif %}
-                            {{ ingredient.name }}
-                        </li>
-                        {% empty %}
-                        <li class="list-group-item">No ingredients available.</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-
-                {% if show_comparison %}
-                <div class="notebook-card col-md-4">
-                    <h3 class="text-center">You have</h3>
-                    <ul>
-                        {% for ingredient in available %}
-                        <li>{{ ingredient.name }}</li>
-                        {% empty %}
-                        <li>None of these are in your pantry yet.</li>
-                        {% endfor %}
-                    </ul>
-                    <hr>
-                    <h3 class="text-center">On list</h3>
-                    <ul>
-                        {% for ingredient in on_list %}
-                        <li>{{ ingredient.name }}</li>
-                        {% empty %}
-                        <li>None of these are in your list yet.</li>
-                        {% endfor %}
-                    </ul>
-                    <hr>
-                    <h3 class="text-center">Missing</h3>
-                    <ul>
-                        {% for ingredient in missing %}
-                        <li>{{ ingredient.name }}{% if ingredient.measure %} — {{ ingredient.measure }}{% endif %}</li>
-                        {% empty %}
-                        <li>You have everything you need.</li>
-                        {% endfor %}
-                    </ul>
-                    {% if missing %}
-                    <form method="post" action="{% url 'add_missing' recipe.idMeal %}">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-dark">
-                            Add to shopping list
-                        </button>
-                    </form>
-                    {% endif %}
-                </div>
+                {% if recipe.strCategory %}
+                <p class="mb-1">Category: {{ recipe.strCategory }}</p>
                 {% endif %}
 
-            </div>
-        </section>
+                {% if recipe.strArea %}
+                <p class="mb-1">Cuisine: {{ recipe.strArea }}</p>
+                {% endif %}
+            </header>
 
-        <section aria-labelledby="instructions-heading">
-            <h2 class="text-center mb-3" id="instructions-heading">Instructions</h2>
+            <section class="{% if show_comparison %}card {% endif %}mb-5" aria-labelledby="ingredients-heading">
+                <div class="row {% if not show_comparison %}justify-content-center{% endif %}">
 
-            {% if recipe.strInstructions %}
-            {{ recipe.strInstructions|linebreaks }}
-            {% else %}
-            <p>No instructions available.</p>
-            {% endif %}
-        </section>
+                    <div class="col-md-4">
+                        {% if recipe.strMealThumb %}
+                        <img class="img-fluid h-100 w-100" src="{{ recipe.strMealThumb }}" alt="{{ recipe.strMeal }}">
+                        {% endif %}
+                    </div>
 
-    </article>
-    {% endif %}
-</div>
+                    <div class="notebook-card col-md-4">
+                        <h2 class="card-title" id="ingredients-heading">Ingredients</h2>
+                        <hr>
+                        <ul class="card-text">
+                            {% for ingredient in ingredients %}
+                            <li>
+                                {% if ingredient.measure %}{{ ingredient.measure }}{% endif %}
+                                {{ ingredient.name }}
+                            </li>
+                            {% empty %}
+                            <li">No ingredients available.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    {% if show_comparison %}
+                    <div class="notebook-card col-md-4">
+                        <h3 class="text-center">You have</h3>
+                        <ul>
+                            {% for ingredient in available %}
+                            <li>{{ ingredient.name }}</li>
+                            {% empty %}
+                            <li>None of these are in your pantry yet.</li>
+                            {% endfor %}
+                        </ul>
+                        <hr>
+                        <h3 class="text-center">On list</h3>
+                        <ul>
+                            {% for ingredient in on_list %}
+                            <li>{{ ingredient.name }}</li>
+                            {% empty %}
+                            <li>None of these are in your list yet.</li>
+                            {% endfor %}
+                        </ul>
+                        <hr>
+                        <h3 class="text-center">Missing</h3>
+                        <ul>
+                            {% for ingredient in missing %}
+                            <li>{{ ingredient.name }}{% if ingredient.measure %} — {{ ingredient.measure }}{% endif %}
+                            </li>
+                            {% empty %}
+                            <li>You have everything you need.</li>
+                            {% endfor %}
+                        </ul>
+                        {% if missing %}
+                        <form method="post" action="{% url 'add_missing' recipe.idMeal %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-dark">
+                                Add to shopping list
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                </div>
+            </section>
+
+            <section aria-labelledby="instructions-heading">
+                <h2 class="text-center mb-3" id="instructions-heading">Instructions</h2>
+
+                {% if recipe.strInstructions %}
+                {{ recipe.strInstructions|linebreaks }}
+                {% else %}
+                <p>No instructions available.</p>
+                {% endif %}
+            </section>
+
+        </article>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}
