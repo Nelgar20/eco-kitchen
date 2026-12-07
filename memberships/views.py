@@ -1,3 +1,5 @@
+import logging
+import stripe
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -6,9 +8,9 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .models import Membership
-from .premium import user_is_premium
+from .premium import user_is_premium, BILLING_ISSUE_STATUS
 
-import stripe
+logger = logging.getLogger(__name__)
 
 
 def premium_plans(request):
@@ -25,10 +27,18 @@ def checkout(request):
     if user_is_premium(request.user):
         messages.info(request, 'You are already premium')
         return redirect('premium_plans')
+    
+    membership, created = Membership.objects.get_or_create(user=request.user)
+    
+    if membership.status in BILLING_ISSUE_STATUS:
+        messages.warning(
+            request,
+            'Your last payment failed. Please update your payment '
+            'method instead of starting a new subscription.'
+        )
+        return redirect('premium_plans')
 
     client = stripe.StripeClient(settings.STRIPE_SECRET_KEY)
-
-    membership, created = Membership.objects.get_or_create(user=request.user)
 
     params = {
         'mode': 'subscription',
@@ -47,8 +57,8 @@ def checkout(request):
 
     try:
         session = client.v1.checkout.sessions.create(params=params)
-    except Exception as error:
-        print(error)  # to remove after testing
+    except Exception:
+        logger.exception('Stripe checkout has failed')
         messages.error(request, 'Sorry, the page is not available. '
                        'Try again later')
         return redirect('premium_plans')

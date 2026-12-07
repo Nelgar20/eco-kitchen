@@ -47,6 +47,12 @@
                             {% csrf_token %}
                             <button type="submit" class="btn btn-premium">Manage membership</button>
                         </form>
+                        {% elif billing_issue %}
+                        <p><strong>Your last payment failed.</strong> Update your payment method to keep premium.</p>
+                        <form method="post" action="{% url 'premium_portal' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-premium">Update payment method</button>
+                        </form>
                         {% else %}
                         <form method="post" action="{% url 'premium_checkout' %}">
                             {% csrf_token %}

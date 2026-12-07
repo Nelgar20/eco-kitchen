@@ -26,7 +26,6 @@ class StripeWH_Handler:
         user_id = session.get('client_reference_id')
         subscription_id = session.get('subscription')
         
-        print('WH session:', user_id, subscription_id)
         
         if not user_id or not subscription_id:
             return HttpResponse(

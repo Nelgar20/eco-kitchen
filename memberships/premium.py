@@ -6,13 +6,16 @@ from django.shortcuts import redirect
 
 from .models import Membership
 
-# Max number of recipes that a non premium, logged in, user can use.
+# Max number of recipes that a non premium, logged in, user can save.
 # Status:
 # Active = premium running
-# Trialing = in a trial period
+# Billing:
+# Past due= a renewal payment is failed and stripe will retry it
+# Unpaid = the retries failed and subscription is on hold
 
 FREE_SAVE_LIMIT = 3
-PREMIUM_STATUS = ('active', 'trialing')
+PREMIUM_STATUS = ('active',)
+BILLING_ISSUE_STATUS = ('past_due', 'unpaid')
 
 
 def user_is_premium(user):
