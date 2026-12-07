@@ -23,12 +23,26 @@
                 <span><strong>Password:</strong> ********</span>
                 <a class="btn btn-dark ms-3" href="{% url 'account_change_password' %}">Change</a>
             </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>
+                    <strong>Membership:</strong>
+                    {% if is_premium %}Premium{% else %}Free{% endif %}
+                </span>
+                {% if is_premium %}
+                <form method="post" action="{% url 'premium_portal' %}" class="ms-3">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-dark">Manage</button>
+                </form>
+                {% else %}
+                <a class="btn btn-premium ms-3" href="{% url 'premium_plans' %}">Upgrade</a>
+                {% endif %}
+            </li>
         </ul>
     </div>
     <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
         <a class="btn btn-dark" href="{% url 'saved_recipes' %}">Saved recipes</a>
-    <a class="btn btn-dark" href="{% url 'dashboard' %}">Food Manager</a>
-    <a class="btn btn-outline-danger" href="{% url 'delete_account' %}">Delete account</a>
+        <a class="btn btn-dark" href="{% url 'dashboard' %}">Food Manager</a>
+        <a class="btn btn-outline-danger" href="{% url 'delete_account' %}">Delete account</a>
     </div>
 </div>
 {% endblock %}
