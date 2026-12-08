@@ -24,7 +24,7 @@
                 </a>
             </p>
 
-            <form method="post" action="">
+            <form method="post">
                 {% csrf_token %}
                 {{ form|crispy }}
                 {{ redirect_field }}
