@@ -76,4 +76,6 @@ Delete_account.html
 ![image](static/images/dashboard-validator.png)
 
 ## CSS validation W3C CSS validator
+Matching background and border colours on button hover and focus are intentional.
 ![image](static/images/css-validator1.png)
+![image](static/images/css-validator2.png)
