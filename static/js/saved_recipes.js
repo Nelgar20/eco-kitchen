@@ -1,3 +1,6 @@
+/* jshint esversion: 8 */
+/* globals bootstrap */
+
 // Enable the remove functionality to a button
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -52,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-})
+});
 
 // Recover the CSRF Token needed to send it to Django.
 
@@ -62,9 +65,9 @@ function getCsrfToken() {
     for (const cookie of cookies) {
         if (cookie.startsWith('csrftoken=')) {
             return decodeURIComponent(cookie.substring('csrftoken='.length));
-        };
-    };
-};
+        }
+    }
+}
 
 /** Function to show the toasts when a recipe is saved or removed
  * first create the container

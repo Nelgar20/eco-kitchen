@@ -79,3 +79,9 @@ Delete_account.html
 Matching background and border colours on button hover and focus are intentional.
 ![image](static/images/css-validator1.png)
 ![image](static/images/css-validator2.png)
+
+## JavaScript validation using JSHint
+Taosts
+![image](static/images//js-toast.png)
+Saved_recipes
+![image](static/images//js-recipes.png)
