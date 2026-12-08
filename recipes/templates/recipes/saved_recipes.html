@@ -3,7 +3,7 @@
 {% block title %}Saved recipes | EcoKitchen{% endblock %}
 
 {% block content %}
-<section class="recipes-bg flex-grow-1">
+<div class="recipes-bg flex-grow-1">
     <div class="container py-5">
         <header class="text-center mb-5">
             <h1>Saved Recipes</h1>
@@ -12,38 +12,38 @@
         <!-- Display saved recipes -->
         {% if saved_recipes %}
         <section class="mb-5" aria-labelledby="saved-recipes">
-            <div class="row g-4" id="saved-recipes">
-                <h2 class="visually-hidden" id="saved-recipes">Your saved recipes</h2>
+            <h2 class="visually-hidden" id="saved-recipes">Your saved recipes</h2>
+            <div class="row g-4">
                 {% for saved_recipe in saved_recipes %}
                 <div class="col-12 col-md-6 col-lg-4">
                     <article class="card h-100 shadow-sm">
                         <img class="card-img-top" src="{{ saved_recipe.img_url }}" alt="{{ saved_recipe.title }}">
                         <div class="card-body d-flex flex-column">
-                            <h2 class="card-title h5">
+                            <h3 class="card-title h5">
                                 {{ saved_recipe.title }}
-                            </h2>
+                                </h3>
 
-                            {% if saved_recipe.category %}
-                            <p class="card-text mb-1 text-body-secondary">
-                                Category: {{ saved_recipe.category }}
-                            </p>
-                            {% endif %}
+                                {% if saved_recipe.category %}
+                                <p class="card-text mb-1 text-body-secondary">
+                                    Category: {{ saved_recipe.category }}
+                                </p>
+                                {% endif %}
 
-                            {% if saved_recipe.area %}
-                            <p class="card-text mb-1 text-body-secondary">
-                                Cuisine: {{ saved_recipe.area }}
-                            </p>
-                            {% endif %}
+                                {% if saved_recipe.area %}
+                                <p class="card-text mb-1 text-body-secondary">
+                                    Cuisine: {{ saved_recipe.area }}
+                                </p>
+                                {% endif %}
 
-                            <div class="d-flex gap-2 mt-auto pt-4">
-                                <a href="{% url 'recipe_detail' meal_id=saved_recipe.mealdb_id %}?from=saved"
-                                    class="btn btn-dark">
-                                    View recipe
-                                </a>
-                                <button class="btn btn-dark remove-btn" data-meal-id="{{ saved_recipe.mealdb_id }}">
-                                    Remove recipe
-                                </button>
-                            </div>
+                                <div class="d-flex gap-2 mt-auto pt-4">
+                                    <a href="{% url 'recipe_detail' meal_id=saved_recipe.mealdb_id %}?from=saved"
+                                        class="btn btn-dark">
+                                        View recipe
+                                    </a>
+                                    <button class="btn btn-dark remove-btn" data-meal-id="{{ saved_recipe.mealdb_id }}">
+                                        Remove recipe
+                                    </button>
+                                </div>
                         </div>
                     </article>
                 </div>
@@ -61,5 +61,5 @@
         </div>
         {% endif %}
     </div>
-</section>
+</div>
 {% endblock %}

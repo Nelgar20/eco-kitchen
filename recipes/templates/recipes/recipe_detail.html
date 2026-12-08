@@ -3,7 +3,7 @@
 {% block title %}{{ recipe.strMeal|default:"Recipe" }} | EcoKitchen{% endblock %}
 
 {% block content %}
-<section class="recipes-bg flex-grow-1">
+<div class="recipes-bg flex-grow-1">
     <div class="container py-5">
 
         <div class="d-flex justify-content-between gap-2 mb-4">
@@ -36,7 +36,7 @@
         </div>
         {% else %}
 
-        <article>
+        <div>
             <header class="text-center mb-4">
                 <h1>{{ recipe.strMeal }}</h1>
 
@@ -68,7 +68,7 @@
                                 {{ ingredient.name }}
                             </li>
                             {% empty %}
-                            <li">No ingredients available.</li>
+                            <li>No ingredients available.</li>
                             {% endfor %}
                         </ul>
                     </div>
@@ -126,8 +126,8 @@
                 {% endif %}
             </section>
 
-        </article>
+        </div>
         {% endif %}
     </div>
-</section>
+</div>
 {% endblock %}
