@@ -85,3 +85,15 @@ Taosts
 ![image](static/images//js-toast.png)
 Saved_recipes
 ![image](static/images//js-recipes.png)
+
+## Python validation using PEP8CI link
+Settings
+![image](static/images/settings.png)
+Food Manager | views.py 
+![image](static/images/food-manager-views.png)
+Membership | views.py
+![image](static/images/membership-views.png)
+Profile | views.py
+![image](static/images/profile-views.png)
+Recipes | views.py
+![image](static/images/recipes-views.png)
