@@ -27,9 +27,9 @@ def checkout(request):
     if user_is_premium(request.user):
         messages.info(request, 'You are already premium')
         return redirect('premium_plans')
-    
+
     membership, created = Membership.objects.get_or_create(user=request.user)
-    
+
     if membership.status in BILLING_ISSUE_STATUS:
         messages.warning(
             request,

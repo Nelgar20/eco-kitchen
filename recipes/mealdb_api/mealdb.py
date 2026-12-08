@@ -4,12 +4,12 @@ from django.conf import settings
 
 class MealDBError(Exception):
     """ Raised when request fail or return invalid data """
-    
+
 
 def _get(endpoint, params=None):
     """ Send a request to TheMealDB and get back a json response """
     url = f'{settings.MEALDB_BASE_URL}/{settings.MEALDB_API_KEY}/{endpoint}'
-    
+
     try:
         response = requests.get(url, params=params, timeout=10)
         response.raise_for_status()
@@ -21,10 +21,10 @@ def _get(endpoint, params=None):
 def _recipes(data):
     """ Create a recipe list, or an empty list if no matches """
     recipes = data.get('meals')
-    
+
     if not recipes:
         return []
-    
+
     return recipes
 
 
@@ -38,7 +38,7 @@ def get_recipe(meal_id):
     """ Get a detailed recipe """
     data = _get('lookup.php', params={'i': meal_id})
     recipes = _recipes(data)
-    
+
     return recipes[0] if recipes else None
 
 
@@ -46,7 +46,7 @@ def get_random_recipe():
     """ Get a random recipe """
     data = _get('random.php')
     recipes = _recipes(data)
-    
+
     return recipes[0] if recipes else None
 
 

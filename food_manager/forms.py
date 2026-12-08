@@ -16,7 +16,8 @@ class IngredientNameFormat:
 
         if not NAME_PATTERN.fullmatch(name):
             raise forms.ValidationError(
-                'Use only letters (spaces, hyphens and apostrophes are allowed).'
+                'Use only letters (spaces, hyphens and'
+                'apostrophes are allowed).'
             )
         return name
 

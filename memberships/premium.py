@@ -20,7 +20,7 @@ BILLING_ISSUE_STATUS = ('past_due', 'unpaid')
 
 def user_is_premium(user):
     """ Return True if the user paid. """
-    
+
     if not user.is_authenticated:
         return False
     return Membership.objects.filter(
@@ -30,7 +30,7 @@ def user_is_premium(user):
 
 def premium_required(view):
     """ Decorator that enable to open the view only if premium """
-    
+
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if not user_is_premium(request.user):

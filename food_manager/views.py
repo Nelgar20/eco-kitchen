@@ -95,7 +95,8 @@ def add_missing_ingredient(request, meal_id):
     try:
         recipe = mealdb.get_recipe(meal_id)
     except MealDBError:
-        messages.error(request, 'The recipe cannot be loaded. Try again later.')
+        messages.error(
+            request, 'The recipe cannot be loaded. Try again later.')
         return redirect('recipe_detail', meal_id=meal_id)
 
     if recipe is None:

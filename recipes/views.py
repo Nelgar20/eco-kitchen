@@ -61,31 +61,36 @@ def recipe_detail(request, meal_id):
         return render(
             request,
             'recipes/recipe_detail.html',
-            {'error': 'Sorry, we could not load this recipe. Please try again.'},
+            {
+                'error': (
+                    'Sorry, we could not load this recipe. '
+                    'Please try again.'
+                )
+            },
             status=503,
         )
 
     if recipe is None:
         raise Http404('Recipe not found.')
-    
+
     ingredients = mealdb.get_ingredients(recipe)
-    
+
     available, missing, on_list = [], [], []
     is_saved = False
     show_comparison = user_is_premium(request.user)
-    
+
     if request.user.is_authenticated:
         is_saved = SavedRecipes.objects.filter(
             user=request.user,
             mealdb_id=meal_id,
         ).exists()
-    
+
     if show_comparison:
         available, missing, on_list = get_missing_ingredients(
             user=request.user,
             recipe_ingredients=ingredients,
         )
-    
+
     from_saved = request.GET.get('from') == 'saved'
 
     return render(
@@ -115,12 +120,12 @@ def save_recipe(request, meal_id):
             },
             status=401
         )
-    
+
     already_saved = SavedRecipes.objects.filter(
         user=request.user, mealdb_id=meal_id
     ).exists()
-    
-    if (not already_saved and not user_is_premium(request.user) 
+
+    if (not already_saved and not user_is_premium(request.user)
         and SavedRecipes.objects.filter(
             user=request.user).count() >= FREE_SAVE_LIMIT):
         return JsonResponse({
