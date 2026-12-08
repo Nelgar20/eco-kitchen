@@ -97,3 +97,10 @@ Profile | views.py
 ![image](static/images/profile-views.png)
 Recipes | views.py
 ![image](static/images/recipes-views.png)
+## Lighthouse validation
+Homepage
+![image](static/images/lighthouse-home.png)
+Recipes
+![image](static/images/lighthouse-recipe.png)
+Food Manager
+![image](static/images/lighthouse-food-manager.png)
